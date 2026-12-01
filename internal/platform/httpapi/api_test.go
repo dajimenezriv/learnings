@@ -8,27 +8,23 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/danielgtaylor/huma/v2"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 )
 
-func TestToHTTPError(t *testing.T) {
+func TestError(t *testing.T) {
 	tests := map[string]struct {
 		err      error
 		wantCode int
 	}{
-		"client cancelled": {fmt.Errorf("store: %w", context.Canceled), statusClientClosedRequest},
+		"client cancelled": {fmt.Errorf("store: %w", context.Canceled), StatusClientClosedRequest},
 		"deadline":         {fmt.Errorf("store: %w", context.DeadlineExceeded), http.StatusGatewayTimeout},
 		"unexpected":       {errors.New("store: error"), http.StatusInternalServerError},
 	}
 
 	for name, tt := range tests {
 		t.Run(name, func(t *testing.T) {
-			err := toHTTPError(t.Context(), tt.err)
-			se, ok := errors.AsType[huma.StatusError](err)
-			require.True(t, ok)
+			se := Error(t.Context(), tt.err)
 			assert.Equal(t, tt.wantCode, se.GetStatus())
 			assert.NotContains(t, se.Error(), "store")
 		})

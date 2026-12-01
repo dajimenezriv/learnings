@@ -12,19 +12,19 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 )
 
-// statusClientClosedRequest is nginx's non-standard status for a client that
+// StatusClientClosedRequest is nginx's non-standard status for a client that
 // disconnected before getting a response. Nobody receives it; it's for the logs.
-const statusClientClosedRequest = 499
+const StatusClientClosedRequest = 499
 
-func toHTTPError(ctx context.Context, err error) error {
+func Error(ctx context.Context, err error) huma.StatusError {
 	switch {
 	case errors.Is(err, context.Canceled):
-		return huma.NewError(statusClientClosedRequest, "")
+		return huma.NewError(StatusClientClosedRequest, "client closed request")
 	case errors.Is(err, context.DeadlineExceeded):
-		return huma.Error504GatewayTimeout("")
+		return huma.Error504GatewayTimeout("request timed out")
 	default:
 		slog.ErrorContext(ctx, "unexpected error", "err", err)
-		return huma.Error500InternalServerError("")
+		return huma.Error500InternalServerError("internal server error")
 	}
 }
 

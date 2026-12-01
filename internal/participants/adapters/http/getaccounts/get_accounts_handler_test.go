@@ -15,6 +15,7 @@ import (
 	"exercise/internal/participants/app/query/getaccounts"
 	"exercise/internal/participants/domain/account"
 	"exercise/internal/participants/domain/account/accounttest"
+	"exercise/internal/platform/httpapi"
 	"exercise/internal/testhelpers"
 )
 
@@ -77,8 +78,8 @@ func TestGetAccounts_RejectedRequests(t *testing.T) {
 			name:       "repository failure",
 			ctx:        canceled,
 			url:        "/accounts",
-			wantCode:   http.StatusInternalServerError,
-			wantDetail: "internal server error",
+			wantCode:   httpapi.StatusClientClosedRequest,
+			wantDetail: "client closed request",
 		},
 		{
 			name:       "invalid pagination",

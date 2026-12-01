@@ -64,6 +64,6 @@ func (h *Handler) Handle(ctx context.Context, in *Input) (*Output, error) {
 	case errors.Is(err, actor.ErrVersionConflict):
 		return nil, huma.Error412PreconditionFailed("actor version conflict")
 	default:
-		return nil, httpapi.Error500InternalServerError(err)
+		return nil, httpapi.Error(ctx, err)
 	}
 }
