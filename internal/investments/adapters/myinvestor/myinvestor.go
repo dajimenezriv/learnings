@@ -42,7 +42,7 @@ type BestSeller struct {
 //go:embed best-sellers.json
 var bestSellersJSON []byte
 
-func (*MyInvestor) GetBestSellers(context.Context) (_ []BestSeller, err error) {
+func (*MyInvestor) GetBestSellers(context.Context) ([]BestSeller, error) {
 	var res []BestSeller
 	if err := json.Unmarshal(bestSellersJSON, &res); err != nil {
 		return nil, fmt.Errorf("json decode: %w", err)
