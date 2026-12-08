@@ -74,7 +74,7 @@ func (h *Handler) Handle(ctx context.Context, in *Input) (*Output, error) {
 	case errors.Is(err, account.ErrAlreadyExists):
 		return nil, huma.Error409Conflict("account already exists")
 	default:
-		return nil, httpapi.Error500InternalServerError(err)
+		return nil, httpapi.Error(ctx, err)
 	}
 
 	return &Output{Body: createAccountResponse{

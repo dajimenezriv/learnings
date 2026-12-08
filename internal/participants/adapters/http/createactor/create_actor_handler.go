@@ -75,7 +75,7 @@ func (h *Handler) Handle(ctx context.Context, in *Input) (*Output, error) {
 	case errors.Is(err, actor.ErrAlreadyExists):
 		return nil, huma.Error409Conflict("actor already exists")
 	default:
-		return nil, httpapi.Error500InternalServerError(err)
+		return nil, httpapi.Error(ctx, err)
 	}
 
 	return &Output{Body: createActorResponse{

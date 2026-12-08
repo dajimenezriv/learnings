@@ -16,6 +16,7 @@ import (
 	"exercise/internal/participants/domain/account/accounttest"
 	"exercise/internal/participants/domain/actor"
 	"exercise/internal/participants/domain/actor/actortest"
+	"exercise/internal/platform/httpapi"
 	"exercise/internal/testhelpers"
 )
 
@@ -98,8 +99,8 @@ func TestGetActors_RejectedRequests(t *testing.T) {
 			name:       "context canceled",
 			ctx:        ctx,
 			url:        "/actors",
-			wantCode:   http.StatusInternalServerError,
-			wantDetail: "internal server error",
+			wantCode:   httpapi.StatusClientClosedRequest,
+			wantDetail: "client closed request",
 		},
 		{
 			name:       "zero limit",
