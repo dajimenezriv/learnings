@@ -45,3 +45,18 @@ jobs:
       - run: |
           task db:schema
           git diff --exit-code -- db/schema.sql
+
+  image:
+    if: github.ref == 'refs/heads/main'
+    needs: [lint, test, checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker build -t "ghcr.io/${{ github.repository }}:${{ github.sha }}" .
+          docker push "ghcr.io/${{ github.repository }}:${{ github.sha }}"
