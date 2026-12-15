@@ -56,7 +56,14 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          docker build -t "ghcr.io/${{ github.repository }}:${{ github.sha }}" .
-          docker push "ghcr.io/${{ github.repository }}:${{ github.sha }}"
+        with:
+          repository: dajimenezriv/learnings-deploy
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+          path: learnings-deploy
+      - working-directory: learnings-deploy
+        run: |
+          sed -i "s|ghcr.io/dajimenezriv/learnings:.*|ghcr.io/dajimenezriv/learnings:${{ github.sha }}|" deploy/*.yaml
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git commit -am "Deploy ${{ github.sha }}"
+          git push
