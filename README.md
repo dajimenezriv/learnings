@@ -39,6 +39,13 @@ kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.pas
 kubectl port-forward svc/argocd-server -n argocd 8443:443
 ```
 
+## Ministack
+
+```bash
+aws --profile ministack secretsmanager list-secrets
+aws --profile ministack secretsmanager get-secret-value --secret-id learnings/db --query SecretString --output tex
+```
+
 ---
 
 ## 🎯 Live Coding Interview Challenges
