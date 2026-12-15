@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: server
 spec:
+  replicas: 1
   selector:
     matchLabels:
       app: server
@@ -11,7 +12,6 @@ spec:
       labels:
         app: server
     spec:
-      replicas: 1
       containers:
         - name: server
           image: ghcr.io/dajimenezriv/learnings:9215abf7df19e98b77c08a5be8f268061341de44
