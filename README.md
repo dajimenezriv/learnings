@@ -41,7 +41,6 @@ kubectl get pods -n argocd -w
 # get argocd password
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
 kubectl port-forward svc/argocd-server -n argocd 8443:443
-kubectl apply -f argocd/root.yaml
 ```
 
 ---

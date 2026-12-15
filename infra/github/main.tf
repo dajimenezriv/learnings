@@ -22,8 +22,8 @@ resource "github_repository" "learnings" {
 }
 
 resource "github_repository" "learnings_deploy" {
-  name       = "learnings-deploy"
-  visibility = "public"
+  name         = "learnings-deploy"
+  visibility   = "public"
   has_issues   = false
   has_projects = false
   has_wiki     = false
@@ -41,9 +41,9 @@ resource "github_repository_deploy_key" "ci" {
 }
 
 resource "github_actions_secret" "deploy_key" {
-  repository      = github_repository.learnings.name
-  secret_name     = "DEPLOY_KEY"
-  value = tls_private_key.deploy.private_key_openssh
+  repository  = github_repository.learnings.name
+  secret_name = "DEPLOY_KEY"
+  value       = tls_private_key.deploy.private_key_openssh
 }
 
 resource "github_repository_ruleset" "main" {
