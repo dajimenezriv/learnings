@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: server
-          image: ghcr.io/dajimenezriv/learnings:doesnotexist
+          image: ghcr.io/dajimenezriv/learnings:9215abf7df19e98b77c08a5be8f268061341de44
           env:
             - name: DATABASE_URL
               value: postgres://ddd:ddd@postgres:5432/ddd?sslmode=disable
