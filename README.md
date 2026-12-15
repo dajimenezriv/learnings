@@ -31,6 +31,18 @@ mise lock
 - mcp SERVER
 - Redis
 
+## Cluster
+
+```bash
+kubectl create namespace argocd
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.6/manifests/install.yaml
+kubectl get pods -n argocd -w
+
+# get argocd password
+kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
+kubectl port-forward svc/argocd-server -n argocd 8443:443
+```
+
 ---
 
 ## 🎯 Live Coding Interview Challenges
