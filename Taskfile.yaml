@@ -13,6 +13,9 @@ tasks:
   server: go run ./cmd/server
   cli: go run ./cmd/cli {{.CLI_ARGS}}
 
+  k8s:up: kind create cluster --name learnings
+  k8s:down: kind delete cluster --name learnings
+
   test:coverage:
     cmds:
       - go test ./... -race -coverpkg=./... -coverprofile=raw_coverage.out
