@@ -8,19 +8,9 @@ curl -fsSL https://mise.run | sh
 echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc
 source ~/.bashrc
 mise doctor
-
-# Pin dependencies
-mise use --pin aqua:go-task/task@3
-mise use --pin aqua:golangci/golangci-lint@2.14.0
-mise use --pin aqua:sqlc-dev/sqlc@1.31.1
-mise use --pin node@24
-mise use --pin npm:squawk-cli@2.59.0
-mise lock
 ```
 
-- Aggregates
-- Domain events
-- Terraform github and neon
+- Terraform neon
 - Set deleted_by in deletion_audit
 - Add grafana cloud and slog
 - Neon backups and branches
@@ -31,26 +21,9 @@ mise lock
 - mcp SERVER
 - Redis
 
-## Cluster
-
-```bash
-# get argocd password
-kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
-kubectl port-forward svc/argocd-server -n argocd 8443:443
-```
-
-## Ministack
-
-```bash
-aws --profile ministack secretsmanager list-secrets
-aws --profile ministack secretsmanager get-secret-value --secret-id learnings/db --query SecretString --output tex
-```
-
 ---
 
 ## 🎯 Live Coding Interview Challenges
-
-This project is designed for conducting 1-hour live coding interviews. Below are proposed challenges ordered by difficulty.
 
 ### 1. Add Actor-Account Association ⭐⭐⭐
 

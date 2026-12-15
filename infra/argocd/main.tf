@@ -5,6 +5,21 @@ resource "helm_release" "argocd" {
   version          = "10.20.12"
   namespace        = "argocd"
   create_namespace = true
+  timeout          = 900
+
+  values = [yamlencode({
+    configs = {
+      secret = {
+        # bcrypt of "admin".
+        argocdServerAdminPassword      = "$2a$10$jlBujGN5fv497.w2o.83muz1jktAzMPXa7X.Zg2lylw1lvguachYu"
+        argocdServerAdminPasswordMtime = "2026-12-15T00:00:00Z"
+      }
+    }
+    server = {
+      # Must match the port mapping in infra/kind/kind.yaml.
+      service = { type = "NodePort", nodePortHttps = 30443 }
+    }
+  })]
 }
 
 resource "helm_release" "external_secrets" {

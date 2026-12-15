@@ -17,8 +17,36 @@ services:
       - "127.0.0.1:4566:4566"
     networks: [kind]
 
+  # Pull-through caches so a new cluster doesn't download them again.
+  cache-docker:
+    image: registry:3
+    environment:
+      REGISTRY_PROXY_REMOTEURL: https://registry-1.docker.io
+    volumes:
+      - cache-docker:/var/lib/registry
+    networks: [kind]
+
+  cache-quay:
+    image: registry:3
+    environment:
+      REGISTRY_PROXY_REMOTEURL: https://quay.io
+    volumes:
+      - cache-quay:/var/lib/registry
+    networks: [kind]
+
+  cache-ghcr:
+    image: registry:3
+    environment:
+      REGISTRY_PROXY_REMOTEURL: https://ghcr.io
+    volumes:
+      - cache-ghcr:/var/lib/registry
+    networks: [kind]
+
 volumes:
   pgdata:
+  cache-docker:
+  cache-quay:
+  cache-ghcr:
 
 networks:
   kind:

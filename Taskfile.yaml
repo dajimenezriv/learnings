@@ -13,8 +13,18 @@ tasks:
   server: go run ./cmd/server
   cli: go run ./cmd/cli {{.CLI_ARGS}}
 
-  k8s:up: kind create cluster --name learnings
-  k8s:down: kind delete cluster --name learnings
+  prod:up:
+    cmds:
+      - kind create cluster --name learnings --config infra/kind/kind.yaml
+      - docker compose up -d ministack cache-docker cache-quay cache-ghcr
+      - terraform -chdir=infra/aws init -input=false
+      - terraform -chdir=infra/aws apply -auto-approve
+      - terraform -chdir=infra/argocd init -input=false
+      - terraform -chdir=infra/argocd apply -auto-approve
+  prod:down:
+    cmds:
+      - kind delete cluster --name learnings
+      - docker compose rm -sf ministack
 
   test:coverage:
     cmds:
