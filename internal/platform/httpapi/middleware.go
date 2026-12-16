@@ -112,6 +112,24 @@ func TimeoutMiddleware(d time.Duration) func(http.Handler) http.Handler {
 	}
 }
 
+func ReadinessMiddleware(path string, ping func(context.Context) error) func(http.Handler) http.Handler {
+	// If it fails, Kubernetes stops routing traffic to the pod.
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if (r.Method != http.MethodGet && r.Method != http.MethodHead) || r.URL.Path != path {
+				next.ServeHTTP(w, r)
+				return
+			}
+			if err := ping(r.Context()); err != nil {
+				slog.WarnContext(r.Context(), "not ready", "err", err)
+				w.WriteHeader(http.StatusServiceUnavailable)
+				return
+			}
+			w.WriteHeader(http.StatusOK)
+		})
+	}
+}
+
 func (m *Middleware) Limit(endpoint string) func(huma.Context, func(huma.Context)) {
 	return func(ctx huma.Context, next func(huma.Context)) {
 		r, _ := humachi.Unwrap(ctx)

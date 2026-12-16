@@ -93,7 +93,7 @@ func run() error {
 
 	srv := &http.Server{
 		Addr:              ":8080",
-		Handler:           registerHTTPHandlers(app),
+		Handler:           registerHTTPHandlers(app, pool.Ping),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      30 * time.Second,
@@ -124,10 +124,11 @@ func run() error {
 	return nil
 }
 
-func registerHTTPHandlers(app *application) chi.Router {
+func registerHTTPHandlers(app *application, ping func(context.Context) error) chi.Router {
 	r := chi.NewRouter()
 	r.Use(
 		middleware.Heartbeat("/healthz"),
+		httpapi.ReadinessMiddleware("/readyz", ping),
 		middleware.RequestID,
 		// Assumes the server is only reachable through the edge proxy, which
 		// overwrites X-Real-IP with the address of the connection it accepted.

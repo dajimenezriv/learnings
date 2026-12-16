@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -67,4 +68,35 @@ func TestRecoverer_RecoversPanic(t *testing.T) {
 	RecovererMiddleware(http.HandlerFunc(handler)).ServeHTTP(rec, req)
 
 	assert.Equal(t, http.StatusInternalServerError, rec.Code)
+}
+
+func TestReadinessMiddleware(t *testing.T) {
+	next := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusTeapot)
+	})
+
+	tests := []struct {
+		name    string
+		method  string
+		path    string
+		pingErr error
+		want    int
+	}{
+		{name: "ready", method: http.MethodGet, path: "/readyz", want: http.StatusOK},
+		{name: "ready head", method: http.MethodHead, path: "/readyz", want: http.StatusOK},
+		{name: "dependency down", method: http.MethodGet, path: "/readyz", pingErr: errors.New("db down"), want: http.StatusServiceUnavailable},
+		{name: "other path", method: http.MethodGet, path: "/actors", pingErr: errors.New("db down"), want: http.StatusTeapot},
+		{name: "other method", method: http.MethodPost, path: "/readyz", want: http.StatusTeapot},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			ping := func(context.Context) error { return tt.pingErr }
+			req := httptest.NewRequest(tt.method, tt.path, http.NoBody)
+			rec := httptest.NewRecorder()
+
+			ReadinessMiddleware("/readyz", ping)(next).ServeHTTP(rec, req)
+
+			assert.Equal(t, tt.want, rec.Code)
+		})
+	}
 }
