@@ -13,3 +13,7 @@ resource "aws_secretsmanager_secret_version" "db" {
   secret_string_wo         = ephemeral.random_password.db.result
   secret_string_wo_version = 1
 }
+
+resource "aws_s3_bucket" "loki" {
+  bucket = "loki"
+}

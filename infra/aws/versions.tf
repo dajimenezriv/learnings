@@ -22,7 +22,11 @@ provider "aws" {
   skip_credentials_validation = true
   skip_requesting_account_id  = true
 
+  # MiniStack serves buckets at <endpoint>/<bucket>, not <bucket>.<endpoint>.
+  s3_use_path_style = true
+
   endpoints {
     secretsmanager = "http://localhost:4566"
+    s3             = "http://localhost:4566"
   }
 }
