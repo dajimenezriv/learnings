@@ -1,7 +1,8 @@
-.env
-.terraform
+*.terraform.tfstate.lock.info
 *.tfstate
 *.tfstate.backup
-*coverage.out
+.env
+.terraform
 /.age-key.txt
 /data
+coverage.out
