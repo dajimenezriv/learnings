@@ -23,6 +23,8 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 type config struct {
@@ -125,16 +127,20 @@ func run() error {
 }
 
 func registerHTTPHandlers(app *application, ping func(context.Context) error) chi.Router {
+	metrics := httpapi.NewMetrics(prometheus.DefaultRegisterer)
+
 	r := chi.NewRouter()
 	r.Use(
 		middleware.Heartbeat("/healthz"),
 		httpapi.ReadinessMiddleware("/readyz", ping),
+		httpapi.EndpointMiddleware("/metrics", promhttp.Handler()),
 		middleware.RequestID,
 		// Assumes the server is only reachable through the edge proxy, which
 		// overwrites X-Real-IP with the address of the connection it accepted.
 		middleware.ClientIPFromHeader("X-Real-IP"),
 		httpapi.TraceMiddleware,
 		httpapi.LoggerMiddleware,
+		metrics.Middleware,
 		httpapi.RecovererMiddleware,
 		// Load shedding, not rate limiting: caps in-flight requests across all
 		// clients and rejects the rest straight away. 503 instead of the default

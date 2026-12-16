@@ -66,8 +66,6 @@ func LoggerMiddleware(next http.Handler) http.Handler {
 		ww := middleware.NewWrapResponseWriter(w, r.ProtoMajor)
 		next.ServeHTTP(ww, r.WithContext(ctx))
 
-		// Add prometheus.
-
 		slog.InfoContext(ctx, "request",
 			"bytes", ww.BytesWritten(),
 			"status", ww.Status(),
