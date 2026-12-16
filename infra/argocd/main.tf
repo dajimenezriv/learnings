@@ -14,10 +14,8 @@ resource "helm_release" "argocd" {
         argocdServerAdminPassword      = "$2a$10$jlBujGN5fv497.w2o.83muz1jktAzMPXa7X.Zg2lylw1lvguachYu"
         argocdServerAdminPasswordMtime = "2026-12-15T00:00:00Z"
       }
-    }
-    server = {
-      # Must match the port mapping in infra/kind/kind.yaml.
-      service = { type = "NodePort", nodePortHttps = 30443 }
+      # Plain HTTP: the gateway (Traefik) is the only entry point.
+      params = { "server.insecure" = true }
     }
   })]
 }
