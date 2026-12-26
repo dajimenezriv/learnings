@@ -7,11 +7,10 @@ env:
 
 vars:
   MIGRATIONS: migrations
-  ENV_DIRS: . infra/auth0 infra/github
+  ENV_DIRS: . infra/github
 
 tasks:
   server: go run ./cmd/server
-  cli: go run ./cmd/cli {{.CLI_ARGS}}
 
   prod:up:
     cmds:
@@ -37,7 +36,6 @@ tasks:
   openapi:
     cmds:
       - go run ./cmd/server openapi > api/openapi.yaml
-      - go tool oapi-codegen -config oapi-codegen.yaml api/openapi.yaml
 
   db:lint: squawk '{{.MIGRATIONS}}/*.sql'
   db:sqlc:
@@ -59,9 +57,3 @@ tasks:
         cmd: sops decrypt --input-type dotenv --output-type dotenv --output {{.ITEM}}/.env {{.ITEM}}/.env.enc
   env:encrypt:
     cmd: ./scripts/env-encrypt.sh {{.ENV_DIRS}}
-
-  auth:env:
-    desc: Copy Terraform outputs (issuer, audience, web client) into the backend .env
-    cmds:
-      - ./scripts/auth-env.sh
-      - task: env:encrypt

@@ -14,7 +14,6 @@ mise doctor
 - Add grafana cloud and slog
 - Option types
 - Circuit breaker
-- Auth middleware
 - Prometheus + exemplars
 - mcp SERVER
 - Redis

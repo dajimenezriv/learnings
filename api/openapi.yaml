@@ -40,8 +40,9 @@ components:
         accounts:
           items:
             $ref: "#/components/schemas/ActorAccountItem"
-          nullable: true
-          type: array
+          type:
+            - array
+            - "null"
         id:
           format: uuid
           type: string
@@ -103,7 +104,8 @@ components:
       additionalProperties: false
       properties:
         taxId:
-          example: "123456789"
+          examples:
+            - "123456789"
           pattern: ^\d{9}$
           patternDescription: 9 digits
           type: string
@@ -156,32 +158,38 @@ components:
       properties:
         detail:
           description: A human-readable explanation specific to this occurrence of the problem.
-          example: Property foo is required but is missing.
+          examples:
+            - Property foo is required but is missing.
           type: string
         errors:
           description: Optional list of individual error details
           items:
             $ref: "#/components/schemas/ErrorDetail"
-          nullable: true
-          type: array
+          type:
+            - array
+            - "null"
         instance:
           description: A URI reference that identifies the specific occurrence of the problem.
-          example: https://example.com/error-log/abc123
+          examples:
+            - https://example.com/error-log/abc123
           format: uri
           type: string
         status:
           description: HTTP status code
-          example: 400
+          examples:
+            - 400
           format: int64
           type: integer
         title:
           description: A short, human-readable summary of the problem type. This value should not change between occurrences of the error.
-          example: Bad Request
+          examples:
+            - Bad Request
           type: string
         type:
           default: about:blank
           description: A URI reference to human-readable documentation for the error.
-          example: https://example.com/errors/example
+          examples:
+            - https://example.com/errors/example
           format: uri
           type: string
       type: object
@@ -191,8 +199,9 @@ components:
         accounts:
           items:
             $ref: "#/components/schemas/AccountItem"
-          nullable: true
-          type: array
+          type:
+            - array
+            - "null"
         hasNext:
           type: boolean
         hasPrevious:
@@ -212,8 +221,9 @@ components:
         actors:
           items:
             $ref: "#/components/schemas/ActorItem"
-          nullable: true
-          type: array
+          type:
+            - array
+            - "null"
         hasNext:
           type: boolean
         hasPrevious:
@@ -231,7 +241,8 @@ components:
       additionalProperties: false
       properties:
         taxId:
-          example: "123456789"
+          examples:
+            - "123456789"
           pattern: ^\d{9}$
           patternDescription: 9 digits
           type: string
@@ -264,10 +275,15 @@ components:
         - type
         - version
       type: object
+  securitySchemes:
+    bearer:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
 info:
   title: Participants API
   version: 1.0.0
-openapi: 3.0.3
+openapi: 3.1.0
 paths:
   /accounts:
     get:
@@ -562,3 +578,5 @@ paths:
       summary: Update an actor
       tags:
         - Actors
+security:
+  - bearer: []

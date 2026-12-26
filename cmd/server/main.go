@@ -12,6 +12,7 @@ import (
 	"syscall"
 	"time"
 
+	"exercise/internal/platform/auth"
 	"exercise/internal/platform/httpapi"
 	"exercise/internal/platform/logger"
 
@@ -28,6 +29,8 @@ import (
 
 type config struct {
 	DatabaseURL string `env:"DATABASE_URL,required,notEmpty"`
+	AuthIssuer  string `env:"AUTH_ISSUER,required,notEmpty"`
+	AuthJWKSURL string `env:"AUTH_JWKS_URL,required,notEmpty"`
 }
 
 func main() {
@@ -85,10 +88,11 @@ func run() error {
 	log.Println("✅ Connected to Postgres")
 
 	app := setupApplication(pool)
+	verifier := auth.NewVerifier(ctx, cfg.AuthIssuer, cfg.AuthJWKSURL)
 
 	srv := &http.Server{
 		Addr:              ":8080",
-		Handler:           registerHTTPHandlers(app, pool.Ping),
+		Handler:           registerHTTPHandlers(app, pool.Ping, verifier),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      30 * time.Second,
@@ -119,7 +123,7 @@ func run() error {
 	return nil
 }
 
-func registerHTTPHandlers(app *application, ping func(context.Context) error) chi.Router {
+func registerHTTPHandlers(app *application, ping func(context.Context) error, verifier *auth.Verifier) chi.Router {
 	metrics := httpapi.NewMetrics(prometheus.DefaultRegisterer)
 
 	r := chi.NewRouter()
@@ -147,7 +151,9 @@ func registerHTTPHandlers(app *application, ping func(context.Context) error) ch
 		httpapi.TimeoutMiddleware(10*time.Second),
 	)
 
-	registerOperations(humachi.New(r, httpapi.Config()), app)
+	api := humachi.New(r, httpapi.Config())
+	api.UseMiddleware(auth.Middleware(api, verifier))
+	registerOperations(api, app)
 	return r
 }
 
