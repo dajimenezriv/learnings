@@ -15,6 +15,9 @@ services:
     image: ministackorg/ministack:1.5.44
     ports:
       - "127.0.0.1:4566:4566"
+    # RDS instances run as real Postgres containers that MiniStack starts next to itself.
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
     networks: [kind]
 
   # Pull-through caches so a new cluster doesn't download them again.

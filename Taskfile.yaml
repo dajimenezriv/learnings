@@ -24,7 +24,7 @@ tasks:
   prod:down:
     cmds:
       - kind delete cluster --name learnings
-      - docker compose rm -sf ministack
+      - docker compose stop
 
   test:coverage:
     cmds:

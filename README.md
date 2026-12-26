@@ -10,10 +10,8 @@ source ~/.bashrc
 mise doctor
 ```
 
-- Terraform neon
 - Set deleted_by in deletion_audit
 - Add grafana cloud and slog
-- Neon backups and branches
 - Option types
 - Circuit breaker
 - Auth middleware
