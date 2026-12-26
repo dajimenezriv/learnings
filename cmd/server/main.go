@@ -27,12 +27,12 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
-type dbConfig struct {
+type DBConfig struct {
 	DatabaseURL string `env:"DATABASE_URL,required,notEmpty"`
 }
 
 type config struct {
-	dbConfig
+	DBConfig
 
 	AuthIssuer  string `env:"AUTH_ISSUER,required,notEmpty"`
 	AuthJWKSURL string `env:"AUTH_JWKS_URL,required,notEmpty"`
