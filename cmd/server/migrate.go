@@ -18,7 +18,7 @@ func migrateUp() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	cfg, err := loadConfig()
+	cfg, err := loadConfig[dbConfig]()
 	if err != nil {
 		return err
 	}

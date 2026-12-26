@@ -27,8 +27,13 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
-type config struct {
+type dbConfig struct {
 	DatabaseURL string `env:"DATABASE_URL,required,notEmpty"`
+}
+
+type config struct {
+	dbConfig
+
 	AuthIssuer  string `env:"AUTH_ISSUER,required,notEmpty"`
 	AuthJWKSURL string `env:"AUTH_JWKS_URL,required,notEmpty"`
 }
@@ -54,13 +59,15 @@ func dispatch(args []string) error {
 	}
 }
 
-func loadConfig() (config, error) {
+// Each command loads only what it uses: migrations run without the auth settings.
+func loadConfig[T any]() (T, error) {
+	var zero T
 	if err := godotenv.Load(); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return config{}, fmt.Errorf("load .env: %w", err)
+		return zero, fmt.Errorf("load .env: %w", err)
 	}
-	cfg, err := env.ParseAs[config]()
+	cfg, err := env.ParseAs[T]()
 	if err != nil {
-		return config{}, fmt.Errorf("parse config: %w", err)
+		return zero, fmt.Errorf("parse config: %w", err)
 	}
 	return cfg, nil
 }
@@ -71,7 +78,7 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	cfg, err := loadConfig()
+	cfg, err := loadConfig[config]()
 	if err != nil {
 		return err
 	}
