@@ -2,28 +2,12 @@ version: "3"
 
 dotenv: [".env"]
 
-env:
-  SOPS_AGE_KEY_FILE: "{{.ROOT_DIR}}/.age-key.txt"
-
 vars:
   MIGRATIONS: migrations
-  ENV_DIRS: . infra/github
+  ENV_DIRS: .
 
 tasks:
   server: go run ./cmd/server
-
-  prod:up:
-    cmds:
-      - kind create cluster --name learnings --config infra/kind/kind.yaml
-      - docker compose up -d ministack cache-docker cache-quay cache-ghcr
-      - terraform -chdir=infra/aws init -input=false
-      - terraform -chdir=infra/aws apply -auto-approve
-      - terraform -chdir=infra/argocd init -input=false
-      - terraform -chdir=infra/argocd apply -auto-approve
-  prod:down:
-    cmds:
-      - kind delete cluster --name learnings
-      - docker compose stop
 
   test:coverage:
     cmds:
