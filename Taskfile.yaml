@@ -4,10 +4,11 @@ dotenv: [".env"]
 
 vars:
   MIGRATIONS: migrations
-  ENV_DIRS: .
 
 tasks:
-  server: go run ./cmd/server
+  server:
+    desc: Run server
+    cmd: go run ./cmd/server
 
   test:coverage:
     cmds:
@@ -26,7 +27,9 @@ tasks:
     - sqlc generate -f sqlc.yaml
     - sqlc vet -f sqlc.yaml
   db:schema: ./scripts/db-schema.sh
-  db:up: go run ./cmd/server migrate
+  db:up:
+    desc: Run migrations
+    cmd: go run ./cmd/server migrate
   db:*:
     desc: task db:status | db:down | db:create -- add_foo sql
     env:
@@ -35,9 +38,6 @@ tasks:
       GOOSE_DBSTRING: "{{.DATABASE_URL}}"
     cmd: goose -s {{index .MATCH 0}} {{.CLI_ARGS}}
 
-  env:decrypt:
-    cmds:
-      - for: { var: ENV_DIRS }
-        cmd: sops decrypt --input-type dotenv --output-type dotenv --output {{.ITEM}}/.env {{.ITEM}}/.env.enc
-  env:encrypt:
-    cmd: ./scripts/env-encrypt.sh {{.ENV_DIRS}}
+  env:cluster:
+    desc: Point .env at the local cluster
+    cmd: ./scripts/env-cluster.sh

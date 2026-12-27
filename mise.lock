@@ -2,52 +2,34 @@
 
 lockfile_version = 4
 
-[[tools."aqua:getsops/sops"]]
-version = "3.13.3"
-backend = "aqua:getsops/sops"
-specifiers = ["3.13.3"]
+[[tools."aqua:aws/aws-cli"]]
+version = "2.43.7"
+backend = "aqua:aws/aws-cli"
+specifiers = ["2.43.7"]
 
-[tools."aqua:getsops/sops"."platforms.linux-arm64"]
-checksum = "sha256:53b0abacd38ef1b12a66d6c100956691b9cefce018d91f81e73ddf7438b94d77"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.arm64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808229"
-provenance = "cosign"
+[tools."aqua:aws/aws-cli"."platforms.linux-arm64"]
+checksum = "sha256:823285d1dfb9ed0f1df8a5ac28591a58d574fbf4680df53d74452e9a44937557"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.43.7.zip"
 
-[tools."aqua:getsops/sops"."platforms.linux-arm64-musl"]
-checksum = "sha256:53b0abacd38ef1b12a66d6c100956691b9cefce018d91f81e73ddf7438b94d77"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.arm64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808229"
-provenance = "cosign"
+[tools."aqua:aws/aws-cli"."platforms.linux-arm64-musl"]
+checksum = "sha256:823285d1dfb9ed0f1df8a5ac28591a58d574fbf4680df53d74452e9a44937557"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.43.7.zip"
 
-[tools."aqua:getsops/sops"."platforms.linux-x64"]
-checksum = "sha256:e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808201"
-provenance = "cosign"
+[tools."aqua:aws/aws-cli"."platforms.linux-x64"]
+checksum = "sha256:392c068dbe744158b8d78b799d45ce2cab314718a59c52ca87f1a023351260c7"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.7.zip"
 
-[tools."aqua:getsops/sops"."platforms.linux-x64-musl"]
-checksum = "sha256:e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808201"
-provenance = "cosign"
+[tools."aqua:aws/aws-cli"."platforms.linux-x64-musl"]
+checksum = "sha256:392c068dbe744158b8d78b799d45ce2cab314718a59c52ca87f1a023351260c7"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.7.zip"
 
-[tools."aqua:getsops/sops"."platforms.macos-arm64"]
-checksum = "sha256:b97c0d434aab577dc40310e8d22ff9e45eef4c80638ab978daae9b4681c59286"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.darwin.arm64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808198"
-provenance = "cosign"
+[tools."aqua:aws/aws-cli"."platforms.macos-arm64"]
+checksum = "sha256:1b127928d0ab5383fbeba6af3ce03adb67b43d8a8d068c4873efbe9c627a8958"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.43.7.pkg"
 
-[tools."aqua:getsops/sops"."platforms.macos-x64"]
-checksum = "sha256:42162d5cef10b74fcf80a045a70e658d7ce6e63d6ea1be6f347e44015714468d"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.darwin.amd64"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808228"
-provenance = "cosign"
-
-[tools."aqua:getsops/sops"."platforms.windows-x64"]
-checksum = "sha256:a4a9a398858fe8b2ef72d9686d930bf7c5cece9be74ad83ac3b53cfdd70e6b1c"
-url = "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.amd64.exe"
-url_api = "https://api.github.com/repos/getsops/sops/releases/assets/486808200"
-provenance = "cosign"
+[tools."aqua:aws/aws-cli"."platforms.macos-x64"]
+checksum = "sha256:1b127928d0ab5383fbeba6af3ce03adb67b43d8a8d068c4873efbe9c627a8958"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.43.7.pkg"
 
 [[tools."aqua:go-task/task"]]
 version = "3.54.0"
@@ -142,6 +124,99 @@ checksum = "sha256:b15f903d1649283a2ab6e8d2f0c317eaf1f9f6b3763950e7e8b7e72a43dd7
 url = "https://github.com/golangci/golangci-lint/releases/download/v2.14.0/golangci-lint-2.14.0-windows-amd64.zip"
 url_api = "https://api.github.com/repos/golangci/golangci-lint/releases/assets/585813793"
 provenance = "github-attestations"
+
+[[tools."aqua:jqlang/jq"]]
+version = "1.8.2"
+backend = "aqua:jqlang/jq"
+specifiers = ["1.8.2"]
+
+[tools."aqua:jqlang/jq"."platforms.linux-arm64"]
+checksum = "sha256:8b85c817833814ddca00a144c33705546355afccf0cf39b188f3cdb48b852309"
+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-arm64"
+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012756"
+provenance = "github-attestations"
+
+[tools."aqua:jqlang/jq"."platforms.linux-arm64-musl"]
+checksum = "sha256:8b85c817833814ddca00a144c33705546355afccf0cf39b188f3cdb48b852309"
+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-arm64"
+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012756"
+provenance = "github-attestations"
+
+[tools."aqua:jqlang/jq"."platforms.linux-x64"]
+checksum = "sha256:b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f"
+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64"
+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012752"
+provenance = "github-attestations"
+
+[tools."aqua:jqlang/jq"."platforms.linux-x64-musl"]
+checksum = "sha256:b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f"
+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64"
+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012752"
+provenance = "github-attestations"
+
+[tools."aqua:jqlang/jq"."platforms.macos-arm64"]
+checksum = "sha256:2d75340ba57a4b4b4c8708a21c2dc8e958a48aaa8bba13b27f77f6e4c0eca07e"
+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-arm64"
+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012783"
+provenance = "github-attestations"
+
+[tools."aqua:jqlang/jq"."platforms.macos-x64"]
+checksum = "sha256:e94b266e3c26690550006abe63152b782280f4e14374accdf04cbde844f00bc0"
+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-amd64"
+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012782"
+provenance = "github-attestations"
+
+[tools."aqua:jqlang/jq"."platforms.windows-x64"]
+checksum = "sha256:a6fc67fedaf9128a3309a1e2ebb8b986aeccf70122ee46d2cb4849e423f0c627"
+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-windows-amd64.exe"
+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012788"
+provenance = "github-attestations"
+
+[[tools."aqua:pressly/goose"]]
+version = "3.30.1"
+backend = "aqua:pressly/goose"
+specifiers = ["3.30.1"]
+
+[tools."aqua:pressly/goose"."platforms.linux-arm64"]
+checksum = "sha256:a34264b912b6da50b383ab9199cc78dba124d4f85ca1ae657eaa29a15d8bdc40"
+checksum_source = "mise-versions"
+url = "https://github.com/pressly/goose/releases/download/v3.30.1/goose_linux_arm64"
+url_api = "https://api.github.com/repos/pressly/goose/releases/assets/739708641"
+
+[tools."aqua:pressly/goose"."platforms.linux-arm64-musl"]
+checksum = "sha256:a34264b912b6da50b383ab9199cc78dba124d4f85ca1ae657eaa29a15d8bdc40"
+checksum_source = "mise-versions"
+url = "https://github.com/pressly/goose/releases/download/v3.30.1/goose_linux_arm64"
+url_api = "https://api.github.com/repos/pressly/goose/releases/assets/739708641"
+
+[tools."aqua:pressly/goose"."platforms.linux-x64"]
+checksum = "sha256:18e32a18f6b49c45c2ea9ce75445c4d34a0a5f110d1a58e05e464d62a03b15e6"
+url = "https://github.com/pressly/goose/releases/download/v3.30.1/goose_linux_x86_64"
+url_api = "https://api.github.com/repos/pressly/goose/releases/assets/739708413"
+
+[tools."aqua:pressly/goose"."platforms.linux-x64-musl"]
+checksum = "sha256:18e32a18f6b49c45c2ea9ce75445c4d34a0a5f110d1a58e05e464d62a03b15e6"
+checksum_source = "mise-versions"
+url = "https://github.com/pressly/goose/releases/download/v3.30.1/goose_linux_x86_64"
+url_api = "https://api.github.com/repos/pressly/goose/releases/assets/739708413"
+
+[tools."aqua:pressly/goose"."platforms.macos-arm64"]
+checksum = "sha256:3b04aa96c7f519c933969b8befd66da6124c9a6a7f05c3cb3ace5b2f40042aab"
+checksum_source = "mise-versions"
+url = "https://github.com/pressly/goose/releases/download/v3.30.1/goose_darwin_arm64"
+url_api = "https://api.github.com/repos/pressly/goose/releases/assets/739708411"
+
+[tools."aqua:pressly/goose"."platforms.macos-x64"]
+checksum = "sha256:90e0f9b0ae024f24c53071c541bcbe7737816ae9ca5ca7152a8f1c1fcd287e41"
+checksum_source = "mise-versions"
+url = "https://github.com/pressly/goose/releases/download/v3.30.1/goose_darwin_x86_64"
+url_api = "https://api.github.com/repos/pressly/goose/releases/assets/739708410"
+
+[tools."aqua:pressly/goose"."platforms.windows-x64"]
+checksum = "sha256:4f108659e16288545eb0b01b57ea865d4f371bf3d45648ea8360a2ac137d1db3"
+checksum_source = "mise-versions"
+url = "https://github.com/pressly/goose/releases/download/v3.30.1/goose_windows_x86_64.exe"
+url_api = "https://api.github.com/repos/pressly/goose/releases/assets/739708630"
 
 [[tools."aqua:sqlc-dev/sqlc"]]
 version = "1.31.1"

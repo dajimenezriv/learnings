@@ -3,6 +3,5 @@
 *.tfstate.backup
 .env
 .terraform
-/.age-key.txt
 /data
 coverage.out
