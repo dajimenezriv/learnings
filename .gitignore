@@ -1,7 +1,2 @@
-*.terraform.tfstate.lock.info
-*.tfstate
-*.tfstate.backup
 .env
-.terraform
-/data
 coverage.out
