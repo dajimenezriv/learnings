@@ -1,6 +1,6 @@
 [tools]
 "aqua:aws/aws-cli" = "2.43.7"
-"aqua:go-task/task" = "3.54.0"
+"aqua:go-task/task" = "3.55.0"
 "aqua:golangci/golangci-lint" = "2.14.0"
 "aqua:jqlang/jq" = "1.8.2"
 "aqua:pressly/goose" = "3.30.1"
